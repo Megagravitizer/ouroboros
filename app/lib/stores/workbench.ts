@@ -540,11 +540,22 @@ export class WorkbenchStore {
     return this.#filesStore.clearAllLocksForCurrentChat();
   }
 
-  async createFile(filePath: string, content: string | Uint8Array = '') {
+  async createFile(filePath: string, content: string | Uint8Array = '', options: { select?: boolean } = {}) {
     try {
       const success = await this.#filesStore.createFile(filePath, content);
 
-      if (success) {
+      /*
+       * Background writes (chat attachments) must not open the file: the
+       * editor would then follow streamed template files and could mix their
+       * contents into this file's unsaved buffer.
+       */
+      if (success && options.select === false) {
+        const unsaved = new Set(this.unsavedFiles.get());
+        unsaved.delete(filePath);
+        this.unsavedFiles.set(unsaved);
+      }
+
+      if (success && options.select !== false) {
         this.setSelectedFile(filePath);
 
         /*

@@ -60,6 +60,7 @@ import {
   DEFAULT_PROVIDER,
   PROMPT_COOKIE_KEY,
   PROVIDER_LIST,
+  LOCKED_PROVIDER_NAME,
   TOOL_EXECUTION_APPROVAL,
   WORK_DIR,
 } from '~/utils/constants';
@@ -1020,6 +1021,25 @@ export const ChatImpl = memo(
         return;
       }
 
+      // Ouroboros runs on NVIDIA only: stop early with a clear message if no key is set anywhere.
+      if (provider?.name === LOCKED_PROVIDER_NAME && !apiKeys[LOCKED_PROVIDER_NAME]) {
+        const envKeySet = await fetch(`/api/check-env-key?provider=${encodeURIComponent(LOCKED_PROVIDER_NAME)}`)
+          .then((response) => response.json() as Promise<{ isSet?: boolean }>)
+          .then((data) => Boolean(data.isSet))
+          .catch(() => true);
+
+        if (!envKeySet) {
+          toast.error(
+            'Add your NVIDIA API key first: click the pencil next to "NVIDIA API Key" above the prompt box.',
+            {
+              autoClose: 8000,
+            },
+          );
+
+          return;
+        }
+      }
+
       let finalMessageContent = messageContent;
 
       if (selectedElement) {
@@ -1063,7 +1083,7 @@ export const ChatImpl = memo(
              * write finishes in the background.
              */
             const write = workbenchStore
-              .createFile(`${WORK_DIR}/${attachment.projectPath}`, attachment.content)
+              .createFile(`${WORK_DIR}/${attachment.projectPath}`, attachment.content, { select: false })
               .catch((error) => console.error('Failed to save attachment into project:', error));
             await Promise.race([write, new Promise((resolve) => setTimeout(resolve, 4000))]);
             prepared.push(attachment);
