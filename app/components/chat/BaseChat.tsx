@@ -2,6 +2,7 @@ import { useStore } from '@nanostores/react';
 import * as Tooltip from '@radix-ui/react-tooltip';
 import type { UIMessage } from 'ai';
 import React, { lazy, Suspense, type RefCallback, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { ClientOnly } from 'remix-utils/client-only';
 import { getApiKeysFromCookies } from './APIKeyManager';
 import styles from './BaseChat.module.scss';
@@ -36,6 +37,7 @@ import type { ActionAlert, DeployAlert, LlmErrorAlertType } from '~/types/action
 import type { ProgressAnnotation } from '~/types/context';
 import type { DesignScheme } from '~/types/design-scheme';
 import type { ProviderInfo } from '~/types/model';
+import { MAX_ATTACHMENT_BYTES, formatBytes, isImageFile } from '~/utils/attachments';
 import { classNames } from '~/utils/classNames';
 import { LOCKED_PROVIDER_NAME, PROVIDER_LIST, pickPreferredModel } from '~/utils/constants';
 
@@ -353,55 +355,64 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
       }
     };
 
+    /*
+     * Ouroboros: any file type can be attached. Images keep a data URL for the
+     * vision preview; other files get an empty slot so imageDataList stays
+     * index-aligned with uploadedFiles.
+     */
+    const addFiles = async (files: File[]) => {
+      if (files.length === 0) {
+        return;
+      }
+
+      const tooBig = files.filter((file) => file.size > MAX_ATTACHMENT_BYTES);
+
+      if (tooBig.length > 0) {
+        toast.error(`${tooBig.map((file) => file.name).join(', ')} is over ${formatBytes(MAX_ATTACHMENT_BYTES)}.`);
+      }
+
+      const accepted = files.filter((file) => file.size <= MAX_ATTACHMENT_BYTES);
+
+      const previews = await Promise.all(
+        accepted.map(
+          (file) =>
+            new Promise<string>((resolve) => {
+              if (!isImageFile(file)) {
+                resolve('');
+                return;
+              }
+
+              const reader = new FileReader();
+              reader.onload = (event) => resolve((event.target?.result as string) ?? '');
+              reader.onerror = () => resolve('');
+              reader.readAsDataURL(file);
+            }),
+        ),
+      );
+
+      setUploadedFiles?.([...uploadedFiles, ...accepted]);
+      setImageDataList?.([...imageDataList, ...previews]);
+    };
+
     const handleFileUpload = () => {
       const input = document.createElement('input');
       input.type = 'file';
-      input.accept = 'image/*';
+      input.multiple = true;
 
-      input.onchange = async (e) => {
-        const file = (e.target as HTMLInputElement).files?.[0];
-
-        if (file) {
-          const reader = new FileReader();
-
-          reader.onload = (e) => {
-            const base64Image = e.target?.result as string;
-            setUploadedFiles?.([...uploadedFiles, file]);
-            setImageDataList?.([...imageDataList, base64Image]);
-          };
-          reader.readAsDataURL(file);
-        }
+      input.onchange = (e) => {
+        void addFiles(Array.from((e.target as HTMLInputElement).files ?? []));
       };
 
       input.click();
     };
 
     const handlePaste = async (e: React.ClipboardEvent) => {
-      const items = e.clipboardData?.items;
+      const files = Array.from(e.clipboardData?.files ?? []);
 
-      if (!items) {
-        return;
-      }
-
-      for (const item of items) {
-        if (item.type.startsWith('image/')) {
-          e.preventDefault();
-
-          const file = item.getAsFile();
-
-          if (file) {
-            const reader = new FileReader();
-
-            reader.onload = (e) => {
-              const base64Image = e.target?.result as string;
-              setUploadedFiles?.([...uploadedFiles, file]);
-              setImageDataList?.([...imageDataList, base64Image]);
-            };
-            reader.readAsDataURL(file);
-          }
-
-          break;
-        }
+      // Plain text pastes still go into the textarea; only real files are attached.
+      if (files.length > 0) {
+        e.preventDefault();
+        await addFiles(files);
       }
     };
 
@@ -519,6 +530,7 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                   qrModalOpen={qrModalOpen}
                   setQrModalOpen={setQrModalOpen}
                   handleFileUpload={handleFileUpload}
+                  addFiles={addFiles}
                   chatMode={chatMode}
                   setChatMode={setChatMode}
                   agentMode={agentMode}

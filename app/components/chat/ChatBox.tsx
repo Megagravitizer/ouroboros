@@ -58,6 +58,7 @@ interface ChatBoxProps {
   qrModalOpen: boolean;
   setQrModalOpen: (open: boolean) => void;
   handleFileUpload: () => void;
+  addFiles?: (files: File[]) => Promise<void>;
   setProvider?: ((provider: ProviderInfo) => void) | undefined;
   model?: string | undefined;
   setModel?: ((model: string) => void) | undefined;
@@ -290,19 +291,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
             e.preventDefault();
             e.currentTarget.style.border = '1px solid var(--bolt-elements-borderColor)';
 
-            const files = Array.from(e.dataTransfer.files);
-            files.forEach((file) => {
-              if (file.type.startsWith('image/')) {
-                const reader = new FileReader();
-
-                reader.onload = (e) => {
-                  const base64Image = e.target?.result as string;
-                  props.setUploadedFiles?.([...props.uploadedFiles, file]);
-                  props.setImageDataList?.([...props.imageDataList, base64Image]);
-                };
-                reader.readAsDataURL(file);
-              }
-            });
+            void props.addFiles?.(Array.from(e.dataTransfer.files));
           }}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
@@ -366,7 +355,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
             <ClientOnly>
               {() => (
                 <AttachmentMenu
-                  onAttachFile={() => props.handleFileUpload()} // Opens image file picker (image/* only)
+                  onAttachFile={() => props.handleFileUpload()} // Opens a picker for any file type
                   onOpenDesignDialog={() => {
                     /*
                      * Trigger the design dialog by programmatically clicking the hidden button

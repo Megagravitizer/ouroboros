@@ -11,6 +11,7 @@ import {
   type AnyPart,
 } from '~/lib/persistence/messageMigration';
 import { profileStore } from '~/lib/stores/profile';
+import { ATTACH_BLOCK_REGEX } from '~/utils/attachments';
 import { MODEL_REGEX, PROVIDER_REGEX } from '~/utils/constants';
 
 interface UserMessageProps {
@@ -96,5 +97,6 @@ function stripMetadata(content: string) {
     .replace(MODEL_REGEX, '')
     .replace(PROVIDER_REGEX, '')
     .replace(artifactRegex, '')
-    .replace(THEME_BLOCK_REGEX, '');
+    .replace(THEME_BLOCK_REGEX, '')
+    .replace(ATTACH_BLOCK_REGEX, '');
 }
