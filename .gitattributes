@@ -11,6 +11,7 @@
 
 # Shell scripts must stay LF even on Windows checkouts.
 *.sh text eol=lf
+*.command text eol=lf
 bash text eol=lf
 
 # Lockfiles are generated with LF.
@@ -31,3 +32,5 @@ pnpm-lock.yaml text eol=lf
 *.zip binary
 *.gz binary
 *.wasm binary
+*.icns binary
+*.mp4 binary
