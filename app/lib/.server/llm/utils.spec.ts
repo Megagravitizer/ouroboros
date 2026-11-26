@@ -21,7 +21,7 @@ describe('extractPropertiesFromMessage', () => {
     const result = extractPropertiesFromMessage(userMessage('just do the thing'));
 
     expect(result.model).toBe('claude-3-5-sonnet-latest');
-    expect(result.provider).toBe('OpenRouter');
+    expect(result.provider).toBe('NVIDIA');
     expect(result.content).toBe('just do the thing');
   });
 

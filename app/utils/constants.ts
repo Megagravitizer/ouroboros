@@ -8,6 +8,24 @@ export const MODIFICATIONS_TAG_NAME = 'bolt_file_modifications';
 export const MODEL_REGEX = /^\[Model: (.*?)\]\n\n/;
 export const PROVIDER_REGEX = /\[Provider: (.*?)\]\n\n/;
 export const DEFAULT_MODEL = 'claude-3-5-sonnet-latest';
+
+/** Sitesmith runs on one fixed provider; the picker is hidden and this is always used. */
+export const LOCKED_PROVIDER_NAME = 'NVIDIA';
+
+/** Preferred model on the locked provider (first match wins), best coding models first. */
+export const PREFERRED_MODEL_PATTERNS = [/kimi/i, /minimax/i, /qwen.*coder/i, /deepseek/i, /glm/i];
+
+export function pickPreferredModel<T extends { name: string }>(models: T[]): T | undefined {
+  for (const pattern of PREFERRED_MODEL_PATTERNS) {
+    const match = models.find((model) => pattern.test(model.name));
+
+    if (match) {
+      return match;
+    }
+  }
+
+  return models[0];
+}
 export const PROMPT_COOKIE_KEY = 'cachedPrompt';
 export const TOOL_EXECUTION_APPROVAL = {
   APPROVE: 'Yes, approved.',

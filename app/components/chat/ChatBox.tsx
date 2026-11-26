@@ -12,17 +12,14 @@ import { SendButton } from './SendButton.client';
 import { SupabaseConnection } from './SupabaseConnection';
 import { TerminalContextAttachments } from './TerminalContextAttachments';
 import { ToolAccessMenu } from './ToolAccessMenu';
-import { ModelSelector } from '~/components/chat/ModelSelector';
 import { SpeechRecognitionButton } from '~/components/chat/SpeechRecognition';
 import { ColorSchemeDialog } from '~/components/ui/ColorSchemeDialog';
-import { IconButton } from '~/components/ui/IconButton';
 import { ExpoQrModal } from '~/components/workbench/ExpoQrModal';
 import type { ElementInfo } from '~/components/workbench/Inspector';
 import { isGitHubConnected } from '~/lib/stores/githubConnection';
 import { isGitLabConnected } from '~/lib/stores/gitlabConnection';
 import { useMCPStore, type ConnectorId } from '~/lib/stores/mcp';
 import { netlifyConnection } from '~/lib/stores/netlify';
-import { LOCAL_PROVIDERS } from '~/lib/stores/settings';
 import {
   checkSupabaseServerCredential,
   supabaseConnection,
@@ -33,7 +30,7 @@ import { vercelConnection } from '~/lib/stores/vercel';
 import type { DesignScheme } from '~/types/design-scheme';
 import type { ProviderInfo } from '~/types/model';
 import { classNames } from '~/utils/classNames';
-import { PROVIDER_LIST } from '~/utils/constants';
+import { LOCKED_PROVIDER_NAME } from '~/utils/constants';
 
 interface ChatBoxProps {
   isModelSettingsCollapsed: boolean;
@@ -78,6 +75,11 @@ interface ChatBoxProps {
   setDesignScheme?: (scheme: DesignScheme) => void;
   selectedElement?: ElementInfo | null;
   setSelectedElement?: ((element: ElementInfo | null) => void) | undefined;
+}
+
+function shortModelName(model: string) {
+  const name = model.split('/').pop() ?? model;
+  return name.length > 28 ? `${name.slice(0, 25)}...` : name;
 }
 
 export const ChatBox: React.FC<ChatBoxProps> = (props) => {
@@ -213,29 +215,16 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
       <div>
         <ClientOnly>
           {() => (
-            <div className={props.isModelSettingsCollapsed ? 'hidden' : ''}>
-              <ModelSelector
-                key={props.provider?.name}
-                model={props.model}
-                setModel={props.setModel}
-                modelList={props.modelList}
-                provider={props.provider}
-                setProvider={props.setProvider}
-                providerList={props.providerList || (PROVIDER_LIST as ProviderInfo[])}
-                apiKeys={props.apiKeys}
-                modelLoading={props.isModelLoading}
-              />
-              {(props.providerList || []).length > 0 &&
-                props.provider &&
-                !LOCAL_PROVIDERS.includes(props.provider.name) && (
-                  <APIKeyManager
-                    provider={props.provider}
-                    apiKey={props.apiKeys[props.provider.name] || ''}
-                    setApiKey={(key) => {
-                      props.onApiKeysChange(props.provider.name, key);
-                    }}
-                  />
-                )}
+            <div>
+              {props.provider?.name === LOCKED_PROVIDER_NAME && !props.apiKeys[LOCKED_PROVIDER_NAME] && (
+                <APIKeyManager
+                  provider={props.provider}
+                  apiKey=""
+                  setApiKey={(key) => {
+                    props.onApiKeysChange(LOCKED_PROVIDER_NAME, key);
+                  }}
+                />
+              )}
             </div>
           )}
         </ClientOnly>
@@ -496,26 +485,17 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
                 </DropdownMenu.Content>
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
-            <IconButton
-              title="Model Settings"
-              className={classNames('transition-all flex items-center gap-1', {
-                'bg-bolt-elements-item-backgroundAccent text-bolt-elements-item-contentAccent':
-                  props.isModelSettingsCollapsed,
-                'bg-bolt-elements-item-backgroundDefault text-bolt-elements-item-contentDefault':
-                  !props.isModelSettingsCollapsed,
-              })}
-              onClick={() => props.setIsModelSettingsCollapsed(!props.isModelSettingsCollapsed)}
-              disabled={!props.providerList || props.providerList.length === 0}
+            <span
+              className="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-bolt-elements-textSecondary"
+              title={`${LOCKED_PROVIDER_NAME} · ${props.model}`}
             >
-              {props.isModelSettingsCollapsed ? (
-                <span className="text-xs" title={props.model}>
-                  {props.model && props.model.length > 25 ? `${props.model.slice(0, 22)}...` : props.model}
-                </span>
-              ) : (
-                <span className="text-xs">Model Settings</span>
-              )}
-              <div className={`i-ph:caret-${props.isModelSettingsCollapsed ? 'right' : 'down'} text-lg`} />
-            </IconButton>
+              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+              {props.isModelLoading
+                ? 'Loading NVIDIA model…'
+                : props.modelList.some((item) => item.provider === LOCKED_PROVIDER_NAME && item.name === props.model)
+                  ? shortModelName(props.model ?? '')
+                  : 'NVIDIA'}
+            </span>
           </div>
           <ExpoQrModal open={props.qrModalOpen} onClose={() => props.setQrModalOpen(false)} />
         </div>

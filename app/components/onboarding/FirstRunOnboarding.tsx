@@ -10,7 +10,7 @@ import { DEFAULT_AVATARS, DEFAULT_AVATAR, updateProfile } from '~/lib/stores/pro
 import { providersStore, updateProviderSettings } from '~/lib/stores/settings';
 import { setTheme, themeStore } from '~/lib/stores/theme';
 import { THEMES, type Theme } from '~/types/theme';
-import { PROVIDER_LIST } from '~/utils/constants';
+import { LOCKED_PROVIDER_NAME } from '~/utils/constants';
 
 const COMPLETED_KEY = 'bolt_onboarding_completed';
 const EMPTY_MCP_CONFIG = { mcpServers: {} };
@@ -20,7 +20,7 @@ export function FirstRunOnboarding() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
   const [avatar, setAvatar] = useState<string>(DEFAULT_AVATAR);
-  const [providerName, setProviderName] = useState('');
+  const providerName = LOCKED_PROVIDER_NAME;
   const [apiKey, setApiKey] = useState('');
   const [mcpText, setMcpText] = useState(JSON.stringify(EMPTY_MCP_CONFIG, null, 2));
   const [selectedTheme, setSelectedTheme] = useState<Theme>(() => themeStore.get());
@@ -140,7 +140,7 @@ export function FirstRunOnboarding() {
      */
     const currentProviders = providersStore.get();
     Object.keys(currentProviders).forEach((name) => {
-      updateProviderSettings(name, { enabled: name === providerName && Boolean(apiKey.trim()) });
+      updateProviderSettings(name, { enabled: name === providerName });
     });
 
     const providerSettings = providersStore.get();
@@ -328,27 +328,19 @@ export function FirstRunOnboarding() {
         {step === 1 && (
           <div className="space-y-3">
             <p className="text-sm text-[#a09baa]">
-              Choose a provider and add its API key to start building. You can skip this and enable providers later in
-              Settings, then add their keys from the prompt box.
+              Sitesmith runs on NVIDIA&apos;s AI models. Paste your NVIDIA API key (starts with nvapi-). Get one free at{' '}
+              <a
+                href="https://build.nvidia.com/settings/api-keys"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#a78bfa] underline"
+              >
+                build.nvidia.com
+              </a>
+              .
             </p>
-            <label className="block text-sm font-medium" htmlFor="onboarding-provider">
-              AI provider
-            </label>
-            <select
-              id="onboarding-provider"
-              value={providerName}
-              onChange={(event) => setProviderName(event.target.value)}
-              className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa]"
-            >
-              <option value="">None for now</option>
-              {PROVIDER_LIST.map((provider) => (
-                <option key={provider.name} value={provider.name}>
-                  {provider.name}
-                </option>
-              ))}
-            </select>
             <label className="block text-sm font-medium" htmlFor="onboarding-api-key">
-              API key
+              NVIDIA API key
             </label>
             <input
               id="onboarding-api-key"
@@ -356,7 +348,7 @@ export function FirstRunOnboarding() {
               autoComplete="new-password"
               value={apiKey}
               onChange={(event) => setApiKey(event.target.value)}
-              placeholder="Paste your API key"
+              placeholder="nvapi-..."
               className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa] outline-none focus:border-[#8b5cf6]"
             />
           </div>

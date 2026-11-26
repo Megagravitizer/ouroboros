@@ -103,9 +103,9 @@ describe('LLMManager', () => {
     }
   });
 
-  it('defaults to OpenRouter regardless of registration order', () => {
+  it('defaults to NVIDIA (Sitesmith locked provider)', () => {
     const manager = LLMManager.getInstance({});
-    expect(manager.getDefaultProvider().name).toBe('OpenRouter');
+    expect(manager.getDefaultProvider().name).toBe('NVIDIA');
   });
 
   it('getProvider returns the registered provider', () => {

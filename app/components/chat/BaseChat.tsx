@@ -30,13 +30,14 @@ const LazyWorkbench = lazy(() =>
 import { StickToBottom, useStickToBottomContext } from '~/lib/hooks';
 import type { ModelInfo } from '~/lib/modules/llm/types';
 import { expoUrlAtom } from '~/lib/stores/qrCodeStore';
+import { providersStore, updateProviderSettings } from '~/lib/stores/settings';
 import { workbenchStore } from '~/lib/stores/workbench';
 import type { ActionAlert, DeployAlert, LlmErrorAlertType } from '~/types/actions';
 import type { ProgressAnnotation } from '~/types/context';
 import type { DesignScheme } from '~/types/design-scheme';
 import type { ProviderInfo } from '~/types/model';
 import { classNames } from '~/utils/classNames';
-import { PROVIDER_LIST } from '~/utils/constants';
+import { LOCKED_PROVIDER_NAME, PROVIDER_LIST, pickPreferredModel } from '~/utils/constants';
 
 const TEXTAREA_MIN_HEIGHT = 76;
 
@@ -147,6 +148,36 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
     const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
     const [transcript, setTranscript] = useState('');
     const [isModelLoading, setIsModelLoading] = useState<string | undefined>('all');
+
+    /*
+     * Sitesmith: the provider is fixed to NVIDIA. Keep it enabled, keep it
+     * selected, and auto-pick the best coding model once its models load.
+     */
+    useEffect(() => {
+      const settings = providersStore.get()[LOCKED_PROVIDER_NAME];
+
+      if (settings && !settings.settings.enabled) {
+        updateProviderSettings(LOCKED_PROVIDER_NAME, { enabled: true });
+      }
+    }, []);
+
+    useEffect(() => {
+      const locked = PROVIDER_LIST.find((item) => item.name === LOCKED_PROVIDER_NAME) as ProviderInfo | undefined;
+
+      if (locked && provider?.name !== LOCKED_PROVIDER_NAME) {
+        setProvider?.(locked);
+      }
+
+      const lockedModels = modelList.filter((item) => item.provider === LOCKED_PROVIDER_NAME);
+
+      if (lockedModels.length && !lockedModels.some((item) => item.name === model)) {
+        const preferred = pickPreferredModel(lockedModels);
+
+        if (preferred) {
+          setModel?.(preferred.name);
+        }
+      }
+    }, [modelList, provider?.name, model]);
 
     const expoUrl = useStore(expoUrlAtom);
     const showWorkbench = useStore(workbenchStore.showWorkbench);

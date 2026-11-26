@@ -271,6 +271,12 @@ export class LLMManager {
      * order of ./registry, which would otherwise make the default depend on
      * which provider happens to be listed first.
      */
+    const nvidia = this._providers.get('NVIDIA');
+
+    if (nvidia) {
+      return nvidia;
+    }
+
     const openRouter = this._providers.get('OpenRouter');
 
     if (openRouter) {
