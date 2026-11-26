@@ -12,6 +12,7 @@ import HyperbolicProvider from './providers/hyperbolic';
 import LMStudioProvider from './providers/lmstudio';
 import MistralProvider from './providers/mistral';
 import MoonshotProvider from './providers/moonshot';
+import NvidiaProvider from './providers/nvidia';
 import OllamaProvider from './providers/ollama';
 import OpenRouterProvider from './providers/open-router';
 import OpenAIProvider from './providers/openai';
@@ -33,6 +34,7 @@ export {
   HyperbolicProvider,
   MistralProvider,
   MoonshotProvider,
+  NvidiaProvider,
   OllamaProvider,
   OpenAIProvider,
   OpenRouterProvider,

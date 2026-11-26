@@ -29,6 +29,7 @@ const ENABLED_PROVIDERS = new Set([
   'AmazonBedrock',
   'Github',
   'Moonshot',
+  'NVIDIA',
   'Hyperbolic',
   'Z.ai',
   'Ollama',
