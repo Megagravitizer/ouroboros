@@ -196,7 +196,7 @@ describe('useChatHistory chat switching', () => {
       setupCommand: 'npm install --no-audit --no-fund',
       startCommand: 'npm run dev',
     });
-    expect(getMessageText(result.current.initialMessages[1])).toBe('Bolt restored this chat from a snapshot.');
+    expect(getMessageText(result.current.initialMessages[1])).toBe('Ouroboros restored this chat from a snapshot.');
 
     routeSearch = 'prompt=hello';
     rerender();

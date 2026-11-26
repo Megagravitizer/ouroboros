@@ -55,7 +55,7 @@ export default function GitHubTab() {
         headers: {
           Accept: 'application/vnd.github.v3+json',
           Authorization: `Bearer ${tokenInput}`,
-          'User-Agent': 'Bolt.diy',
+          'User-Agent': 'Ouroboros',
         },
       });
 
@@ -148,7 +148,7 @@ export default function GitHubTab() {
           headers: {
             Accept: 'application/vnd.github.v3+json',
             Authorization: `Bearer ${connection.token}`,
-            'User-Agent': 'Bolt.diy',
+            'User-Agent': 'Ouroboros',
           },
         });
 

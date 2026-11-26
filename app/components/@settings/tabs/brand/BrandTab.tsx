@@ -113,7 +113,7 @@ function ThemesView() {
 
   const handleSave = (activate = false) => {
     if (invalidColor) {
-      toast.error(`${invalidColor.label} colour must be a hex value like #7C3AED`);
+      toast.error(`${invalidColor.label} colour must be a hex value like #ffffff`);
       return;
     }
 

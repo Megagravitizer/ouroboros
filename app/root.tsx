@@ -78,15 +78,9 @@ const inlineThemeCode = stripIndents`
       root.dataset.compactMode = String(Boolean(options.compactMode));
       root.dataset.animatedTransitions = String(options.animatedTransitions !== false);
     } catch {}
-    let colorTheme = localStorage.getItem('bolt_theme');
-
-    if (!colorTheme) {
-      colorTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark-dracula' : 'light';
-    }
-
-    const mode = colorTheme === 'dark' || colorTheme.startsWith('dark-') ? 'dark' : 'light';
-    document.querySelector('html')?.setAttribute('data-theme', mode);
-    document.querySelector('html')?.setAttribute('data-color-theme', colorTheme === 'dark' ? 'dark-dracula' : colorTheme);
+    // Ouroboros: one fixed matte black-and-white theme.
+    document.querySelector('html')?.setAttribute('data-theme', 'dark');
+    document.querySelector('html')?.setAttribute('data-color-theme', 'ouroboros');
   }
 `;
 
@@ -94,20 +88,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const theme = useStore(themeStore);
 
   useEffect(() => {
-    const mode = theme === 'dark' || theme.startsWith('dark-') ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', mode);
-    document.documentElement.setAttribute('data-color-theme', theme === 'dark' ? 'dark-dracula' : theme);
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-color-theme', 'ouroboros');
   }, [theme]);
 
   // The theme script applies saved browser preferences before hydration.
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      data-theme={theme === 'dark' || theme.startsWith('dark-') ? 'dark' : 'light'}
-      data-color-theme={theme === 'dark' ? 'dark-dracula' : theme}
-      className="w-full h-full"
-    >
+    <html lang="en" suppressHydrationWarning data-theme="dark" data-color-theme="ouroboros" className="w-full h-full">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

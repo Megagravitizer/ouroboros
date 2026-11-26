@@ -17,10 +17,15 @@ export function Header() {
     >
       <div className="flex items-center gap-2 z-logo text-bolt-elements-textPrimary cursor-pointer">
         <div className="i-ph:sidebar-simple-duotone text-xl" />
-        <a href="/" className="text-2xl font-semibold text-accent flex items-center">
-          {/* <span className="i-bolt:logo-text?mask w-[46px] inline-block" /> */}
-          <img src="/logo-light-styled.png" alt="logo" className="w-[90px] inline-block dark:hidden" />
-          <img src="/logo-dark-styled.png" alt="logo" className="w-[90px] inline-block hidden dark:block" />
+        <a href="/" className="flex items-center gap-2" aria-label="Ouroboros home">
+          <img src="/ouroboros.svg" alt="" className="h-9 w-9" />
+          <span className="text-[15px] font-black uppercase tracking-[0.35em] text-white">Ouroboros</span>
+        </a>
+        <a
+          href="/studio"
+          className="ml-3 rounded-full border border-white/25 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white hover:bg-white hover:text-black"
+        >
+          Video Studio
         </a>
       </div>
       {chat.started && ( // Display ChatDescription and HeaderActionButtons only when the chat has started.

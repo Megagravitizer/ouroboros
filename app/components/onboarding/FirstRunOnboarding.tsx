@@ -219,24 +219,24 @@ export function FirstRunOnboarding() {
       }}
     >
       <Dialog
-        backdropClassName="!bg-[#09080f]/80 !backdrop-blur-md bg-[radial-gradient(ellipse_at_top,_rgba(91,33,182,0.18),_transparent_55%)]"
-        className="w-[min(560px,calc(100vw-2rem))] max-h-[90vh] overflow-y-auto !rounded-xl !border-[#302e39] !bg-[#1b1a22] p-6 !text-[#f4f1fa]"
+        backdropClassName="!bg-[#000000]/80 !backdrop-blur-md bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.05),_transparent_55%)]"
+        className="w-[min(560px,calc(100vw-2rem))] max-h-[90vh] overflow-y-auto !rounded-xl !border-[#262626] !bg-[#1b1a22] p-6 !text-[#ffffff]"
         showCloseButton={false}
       >
         <div className="mb-5">
-          <div className="mb-2 text-xs font-medium text-[#a09baa]">
+          <div className="mb-2 text-xs font-medium text-[#c9c9c9]">
             Step {step + 1} of {stepTitles.length}
           </div>
           <div className="mb-3 flex gap-1" aria-hidden="true">
             {stepTitles.map((title, index) => (
               <span
                 key={title}
-                className={`h-1 flex-1 rounded-full ${index <= step ? 'bg-[#8b5cf6]' : 'bg-[#393641]'}`}
+                className={`h-1 flex-1 rounded-full ${index <= step ? 'bg-[#ffffff]' : 'bg-[#2e2e2e]'}`}
               />
             ))}
           </div>
-          <DialogTitle className="text-xl font-semibold">Welcome to Bolt</DialogTitle>
-          <DialogDescription className="mt-1 text-sm !text-[#a09baa]">
+          <DialogTitle className="text-xl font-semibold">Welcome to Ouroboros</DialogTitle>
+          <DialogDescription className="mt-1 text-sm !text-[#c9c9c9]">
             Let’s get your workspace ready. Optional details can be left blank and changed later in Settings.
           </DialogDescription>
         </div>
@@ -252,7 +252,7 @@ export function FirstRunOnboarding() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Your name"
-              className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa] outline-none focus:border-[#8b5cf6]"
+              className="w-full rounded-md border border-[#262626] bg-[#0b0b0b] px-3 py-2 text-sm text-[#ffffff] outline-none focus:border-[#ffffff]"
             />
             <div>
               <span className="mb-2 block text-sm font-medium">Choose an avatar</span>
@@ -264,12 +264,12 @@ export function FirstRunOnboarding() {
                     aria-label={`Use ${preset.name} avatar`}
                     aria-pressed={avatar === preset.src}
                     onClick={() => setAvatar(preset.src)}
-                    className={`h-14 w-14 overflow-hidden rounded-full border-2 ${avatar === preset.src ? 'border-[#8b5cf6] ring-2 ring-[#8b5cf6]/40' : 'border-[#393641]'}`}
+                    className={`h-14 w-14 overflow-hidden rounded-full border-2 ${avatar === preset.src ? 'border-[#ffffff] ring-2 ring-[#ffffff]/40' : 'border-[#2e2e2e]'}`}
                   >
                     <img src={preset.src} alt="" className="h-full w-full object-cover" />
                   </button>
                 ))}
-                <label className="flex h-14 cursor-pointer items-center rounded-md border border-dashed border-[#393641] px-3 text-xs text-[#a09baa] hover:bg-[#25232d]">
+                <label className="flex h-14 cursor-pointer items-center rounded-md border border-dashed border-[#2e2e2e] px-3 text-xs text-[#c9c9c9] hover:bg-[#25232d]">
                   <input
                     type="file"
                     accept="image/*"
@@ -312,7 +312,7 @@ export function FirstRunOnboarding() {
                   <img
                     src={avatar}
                     alt="Uploaded avatar preview"
-                    className="h-14 w-14 rounded-full border border-[#393641] object-cover"
+                    className="h-14 w-14 rounded-full border border-[#2e2e2e] object-cover"
                   />
                 )}
               </div>
@@ -327,13 +327,13 @@ export function FirstRunOnboarding() {
 
         {step === 1 && (
           <div className="space-y-3">
-            <p className="text-sm text-[#a09baa]">
+            <p className="text-sm text-[#c9c9c9]">
               Sitesmith runs on NVIDIA&apos;s AI models. Paste your NVIDIA API key (starts with nvapi-). Get one free at{' '}
               <a
                 href="https://build.nvidia.com/settings/api-keys"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#a78bfa] underline"
+                className="text-[#ffffff] underline"
               >
                 build.nvidia.com
               </a>
@@ -349,14 +349,14 @@ export function FirstRunOnboarding() {
               value={apiKey}
               onChange={(event) => setApiKey(event.target.value)}
               placeholder="nvapi-..."
-              className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa] outline-none focus:border-[#8b5cf6]"
+              className="w-full rounded-md border border-[#262626] bg-[#0b0b0b] px-3 py-2 text-sm text-[#ffffff] outline-none focus:border-[#ffffff]"
             />
           </div>
         )}
 
         {step === 2 && (
           <div className="space-y-3">
-            <p className="text-sm text-[#a09baa]">
+            <p className="text-sm text-[#c9c9c9]">
               Add MCP server configuration as JSON. You can leave this empty and set it up later in Settings.
             </p>
             <label className="block text-sm font-medium" htmlFor="onboarding-mcp">
@@ -368,7 +368,7 @@ export function FirstRunOnboarding() {
               value={mcpText}
               onChange={(event) => setMcpText(event.target.value)}
               rows={9}
-              className="w-full resize-y rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 font-mono text-xs text-[#f4f1fa] outline-none focus:border-[#8b5cf6]"
+              className="w-full resize-y rounded-md border border-[#262626] bg-[#0b0b0b] px-3 py-2 font-mono text-xs text-[#ffffff] outline-none focus:border-[#ffffff]"
             />
             {error && (
               <p role="alert" className="text-sm text-red-500">
@@ -388,7 +388,7 @@ export function FirstRunOnboarding() {
                 id="onboarding-theme"
                 value={selectedTheme}
                 onChange={(event) => setSelectedTheme(event.target.value as Theme)}
-                className="w-full rounded-md border border-[#302e39] bg-[#121116] px-3 py-2 text-sm text-[#f4f1fa]"
+                className="w-full rounded-md border border-[#262626] bg-[#0b0b0b] px-3 py-2 text-sm text-[#ffffff]"
               >
                 {(['light', 'dark'] as const).map((mode) => (
                   <optgroup key={mode} label={`${mode[0].toUpperCase()}${mode.slice(1)} themes`}>
@@ -405,7 +405,7 @@ export function FirstRunOnboarding() {
             <div className="rounded-md bg-[#22212a] p-3">
               <label className="flex items-center justify-between gap-3 text-sm">
                 <span>
-                  Accent intensity <span className="text-[#a09baa]">({interfaceOptions.accentIntensity}%)</span>
+                  Accent intensity <span className="text-[#c9c9c9]">({interfaceOptions.accentIntensity}%)</span>
                 </span>
                 <input
                   aria-label="Accent intensity"
@@ -416,7 +416,7 @@ export function FirstRunOnboarding() {
                   onChange={(event) =>
                     setInterfaceOptions({ ...interfaceOptions, accentIntensity: Number(event.target.value) })
                   }
-                  className="w-1/2 accent-[#8b5cf6]"
+                  className="w-1/2 accent-[#ffffff]"
                 />
               </label>
             </div>
@@ -430,7 +430,7 @@ export function FirstRunOnboarding() {
                     type="button"
                     aria-pressed={interfaceOptions.cornerRadius === radius}
                     onClick={() => setInterfaceOptions({ ...interfaceOptions, cornerRadius: radius })}
-                    className={`appearance-none rounded-md px-2 py-1 text-xs capitalize ${interfaceOptions.cornerRadius === radius ? 'bg-[#8b5cf6] text-white' : 'bg-[#302e39] text-[#b8b3c2]'}`}
+                    className={`appearance-none rounded-md px-2 py-1 text-xs capitalize ${interfaceOptions.cornerRadius === radius ? 'bg-white text-black' : 'bg-[#262626] text-[#c9c9c9]'}`}
                   >
                     {radius}
                   </button>
@@ -450,13 +450,13 @@ export function FirstRunOnboarding() {
               >
                 <span>
                   <span className="block text-sm">{label}</span>
-                  <span className="text-xs text-[#a09baa]">{description}</span>
+                  <span className="text-xs text-[#c9c9c9]">{description}</span>
                 </span>
                 <input
                   type="checkbox"
                   checked={interfaceOptions[key]}
                   onChange={(event) => setInterfaceOptions({ ...interfaceOptions, [key]: event.target.checked })}
-                  className="h-4 w-4 accent-[#8b5cf6]"
+                  className="h-4 w-4 accent-[#ffffff]"
                 />
               </label>
             ))}
@@ -469,7 +469,7 @@ export function FirstRunOnboarding() {
               <button
                 type="button"
                 onClick={() => setStep((current) => current - 1)}
-                className="appearance-none rounded-md border border-[#393641] bg-[#302e39] px-4 py-2 text-sm text-[#eeeaf5] hover:bg-[#3b3846] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b5cf6]"
+                className="appearance-none rounded-md border border-[#2e2e2e] bg-[#262626] px-4 py-2 text-sm text-[#ffffff] hover:bg-[#333333] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]"
               >
                 Back
               </button>
@@ -478,7 +478,7 @@ export function FirstRunOnboarding() {
               type="button"
               disabled={saving}
               onClick={() => void next()}
-              className="rounded-md bg-[#8b5cf6] px-4 py-2 text-sm font-medium text-white hover:bg-[#9a6bff] disabled:opacity-60"
+              className="rounded-md bg-[#ffffff] px-4 py-2 text-sm font-medium text-black hover:bg-[#d9d9d9] disabled:opacity-60"
             >
               {saving ? 'Saving…' : step === 3 ? 'Finish setup' : 'Continue'}
             </button>

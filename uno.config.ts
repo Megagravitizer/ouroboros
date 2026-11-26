@@ -1,6 +1,6 @@
-import { globSync } from 'fast-glob';
 import fs from 'node:fs/promises';
 import { basename } from 'node:path';
+import { globSync } from 'fast-glob';
 import { defineConfig, presetIcons, presetUno, transformerDirectives } from 'unocss';
 
 const iconPaths = globSync('./icons/*.svg');
@@ -35,18 +35,19 @@ const BASE_COLORS = {
     950: '#0A0A0A',
   },
   accent: {
-    50: '#F8F5FF',
-    100: '#F0EBFF',
-    200: '#E1D6FF',
-    300: '#CEBEFF',
-    400: '#B69EFF',
-    500: '#9C7DFF',
-    600: '#8A5FFF',
-    700: '#7645E8',
-    800: '#6234BB',
-    900: '#502D93',
-    950: '#2D1959',
+    50: '#FFFFFF',
+    100: '#FAFAFA',
+    200: '#F2F2F2',
+    300: '#E6E6E6',
+    400: '#F5F5F5',
+    500: '#FFFFFF',
+    600: '#E8E8E8',
+    700: '#CFCFCF',
+    800: '#9E9E9E',
+    900: '#3D3D3D',
+    950: '#141414',
   },
+
   green: {
     50: '#F0FDF4',
     100: '#DCFCE7',
@@ -115,6 +116,12 @@ export default defineConfig({
   theme: {
     colors: {
       ...COLOR_PRIMITIVES,
+
+      // Ouroboros is strictly black and white: every purple-ish family maps to the greyscale accent.
+      purple: BASE_COLORS.accent,
+      violet: BASE_COLORS.accent,
+      indigo: BASE_COLORS.accent,
+      fuchsia: BASE_COLORS.accent,
       bolt: {
         elements: {
           borderColor: 'var(--bolt-elements-borderColor)',

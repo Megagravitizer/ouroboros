@@ -16,6 +16,7 @@ export default [
   },
   { file: 'routes/git.tsx', path: '/git' },
   { file: 'routes/starter.tsx', path: '/starter' },
+  { file: 'routes/studio.tsx', path: '/studio' },
   { file: 'routes/well-known.chrome-devtools.ts', path: '/.well-known/appspecific/com.chrome.devtools.json' },
   { file: 'routes/webcontainer.connect.$id.tsx', path: '/webcontainer/connect/:id' },
   { file: 'routes/webcontainer.preview.$id.tsx', path: '/webcontainer/preview/:id' },
@@ -51,4 +52,5 @@ export default [
   { file: 'routes/api.vercel-deploy.ts', path: '/api/vercel-deploy' },
   { file: 'routes/api.vercel-user.ts', path: '/api/vercel-user' },
   { file: 'routes/api.web-search.ts', path: '/api/web-search' },
+  { file: 'routes/api.video.ts', path: '/api/video' },
 ] satisfies RouteConfig;

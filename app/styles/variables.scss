@@ -686,3 +686,95 @@
   --bolt-elements-terminal-color-brightCyan: var(--bolt-terminal-brightCyan);
   --bolt-elements-terminal-color-brightWhite: var(--bolt-terminal-brightWhite);
 }
+
+/*
+ * Ouroboros: matte black and pure white. Declared last with higher
+ * specificity so it wins over every palette above.
+ */
+:root:root[data-theme][data-color-theme],
+:root:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bolt-elements-borderColor: rgba(255, 255, 255, 0.12);
+  --bolt-elements-borderColorActive: #ffffff;
+
+  --bolt-elements-bg-depth-1: #050505;
+  --bolt-elements-bg-depth-2: #0b0b0b;
+  --bolt-elements-bg-depth-3: #151515;
+  --bolt-elements-bg-depth-4: rgba(255, 255, 255, 0.04);
+
+  --bolt-elements-textPrimary: #ffffff;
+  --bolt-elements-textSecondary: #c9c9c9;
+  --bolt-elements-textTertiary: #8c8c8c;
+
+  --bolt-elements-code-background: #111111;
+  --bolt-elements-code-text: #ffffff;
+
+  --bolt-elements-button-primary-background: #ffffff;
+  --bolt-elements-button-primary-backgroundHover: #d9d9d9;
+  --bolt-elements-button-primary-text: #000000;
+  --bolt-elements-button-secondary-background: rgba(255, 255, 255, 0.06);
+  --bolt-elements-button-secondary-backgroundHover: rgba(255, 255, 255, 0.12);
+  --bolt-elements-button-secondary-text: #ffffff;
+
+  --bolt-elements-item-contentDefault: rgba(255, 255, 255, 0.6);
+  --bolt-elements-item-contentActive: #ffffff;
+  --bolt-elements-item-contentAccent: #ffffff;
+  --bolt-elements-item-backgroundActive: rgba(255, 255, 255, 0.1);
+  --bolt-elements-item-backgroundAccent: rgba(255, 255, 255, 0.1);
+
+  --bolt-elements-loader-progress: #ffffff;
+  --bolt-elements-artifacts-background: #0b0b0b;
+  --bolt-elements-artifacts-backgroundHover: rgba(255, 255, 255, 0.05);
+  --bolt-elements-artifacts-inlineCode-background: #151515;
+  --bolt-elements-artifacts-inlineCode-text: #ffffff;
+  --bolt-elements-actions-background: #0b0b0b;
+  --bolt-elements-actions-code-background: #151515;
+
+  --bolt-elements-messages-background: #111111;
+  --bolt-elements-messages-linkColor: #ffffff;
+  --bolt-elements-messages-code-background: #0b0b0b;
+  --bolt-elements-messages-inlineCode-background: #1f1f1f;
+
+  --bolt-elements-icon-primary: #ffffff;
+  --bolt-elements-icon-secondary: #bdbdbd;
+  --bolt-elements-icon-tertiary: #8c8c8c;
+  --bolt-elements-dividerColor: rgba(255, 255, 255, 0.12);
+  --bolt-elements-prompt-background: rgba(10, 10, 10, 0.92);
+
+  --bolt-elements-sidebar-dropdownShadow: rgba(0, 0, 0, 0.6);
+  --bolt-elements-sidebar-buttonBackgroundDefault: rgba(255, 255, 255, 0.08);
+  --bolt-elements-sidebar-buttonBackgroundHover: rgba(255, 255, 255, 0.16);
+  --bolt-elements-sidebar-buttonText: #ffffff;
+
+  --bolt-elements-preview-addressBar-background: #050505;
+  --bolt-elements-preview-addressBar-backgroundActive: #050505;
+  --bolt-elements-terminals-background: #050505;
+  --bolt-elements-terminals-buttonBackground: #151515;
+  --bolt-elements-cta-background: #ffffff;
+  --bolt-elements-cta-text: #000000;
+
+  --bolt-terminal-foreground: #f5f5f5;
+  --bolt-terminal-selection-background: rgba(255, 255, 255, 0.2);
+  --modern-scrollbar-thumb-background: rgba(255, 255, 255, 0.22);
+  --modern-scrollbar-thumb-backgroundHover: rgba(255, 255, 255, 0.4);
+}
+
+html[data-color-theme='ouroboros'] body {
+  background: #050505;
+  color: #ffffff;
+}
+
+/* Solid "accent" buttons are now white, so their text must be black to stay readable. */
+html[data-color-theme='ouroboros'] :is(
+    [class~='bg-purple-500'],
+    [class~='bg-purple-600'],
+    [class~='bg-purple-700'],
+    [class~='bg-accent-500'],
+    [class~='bg-accent-600'],
+    [class~='bg-accent-700'],
+    [class~='bg-violet-500'],
+    [class~='bg-violet-600'],
+    [class~='bg-white']
+  ) {
+  color: #000000 !important;
+}

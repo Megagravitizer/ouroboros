@@ -10,7 +10,7 @@ export function themeIsDark() {
   return getThemeMode(themeStore.get()) === 'dark';
 }
 
-export const DEFAULT_THEME = 'light';
+export const DEFAULT_THEME = 'dark';
 
 export const themeStore = atom<Theme>(initStore());
 
@@ -24,13 +24,22 @@ function initStore() {
     const persistedTheme = isTheme(storedTheme) ? storedTheme : undefined;
     const themeAttribute = document.querySelector('html')?.getAttribute('data-theme');
 
-    return persistedTheme ?? (themeAttribute as Theme) ?? DEFAULT_THEME;
+    void persistedTheme;
+    void themeAttribute;
+
+    // Ouroboros ships a single matte black theme.
+    return DEFAULT_THEME as Theme;
   }
 
   return DEFAULT_THEME;
 }
 
 export function toggleTheme() {
+  // Theme is locked to Ouroboros black.
+  return;
+}
+
+export function legacyToggleTheme() {
   const currentTheme = themeStore.get();
   const targetMode = getThemeMode(currentTheme) === 'dark' ? 'light' : 'dark';
   const savedTheme = localStorage.getItem(`bolt_theme_${targetMode}`);
