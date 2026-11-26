@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react';
 import { memo } from 'react';
 import { Markdown } from './Markdown';
+import { THEME_BLOCK_REGEX } from '~/lib/brand/themes';
 import {
   getFileMediaType,
   getFileUrl,
@@ -91,5 +92,9 @@ export const UserMessage = memo(({ content, parts }: UserMessageProps) => {
 
 function stripMetadata(content: string) {
   const artifactRegex = /<boltArtifact\s+[^>]*>[\s\S]*?<\/boltArtifact>/gm;
-  return content.replace(MODEL_REGEX, '').replace(PROVIDER_REGEX, '').replace(artifactRegex, '');
+  return content
+    .replace(MODEL_REGEX, '')
+    .replace(PROVIDER_REGEX, '')
+    .replace(artifactRegex, '')
+    .replace(THEME_BLOCK_REGEX, '');
 }

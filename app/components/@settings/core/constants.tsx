@@ -11,6 +11,7 @@ import {
   List,
   Plug,
   Blocks,
+  Palette,
 } from 'lucide-react';
 import type { TabType } from './types';
 
@@ -68,6 +69,7 @@ export const TAB_ICONS: Record<TabType, React.ComponentType<{ className?: string
   'event-logs': List,
   mcp: Wrench,
   plugins: Blocks,
+  brand: Palette,
 };
 
 export const TAB_LABELS: Record<TabType, string> = {
@@ -87,6 +89,7 @@ export const TAB_LABELS: Record<TabType, string> = {
   'event-logs': 'Event Logs',
   mcp: 'MCP Servers',
   plugins: 'Plugins',
+  brand: 'Themes & Templates',
 };
 
 export const TAB_DESCRIPTIONS: Record<TabType, string> = {
@@ -106,10 +109,12 @@ export const TAB_DESCRIPTIONS: Record<TabType, string> = {
   'event-logs': 'View system events and logs',
   mcp: 'Configure MCP (Model Context Protocol) servers',
   plugins: 'Discover, install, and manage plugins',
+  brand: 'Create brand themes and site templates for the AI to build with',
 };
 
 export const DEFAULT_TAB_CONFIG = [
   // User Window Tabs (Always visible by default)
+  { id: 'brand', visible: true, window: 'user' as const, order: -1 },
   { id: 'settings', visible: true, window: 'user' as const, order: 0 },
   { id: 'features', visible: true, window: 'user' as const, order: 1 },
   { id: 'data', visible: true, window: 'user' as const, order: 2 },

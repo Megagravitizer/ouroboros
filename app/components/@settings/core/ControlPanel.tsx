@@ -7,6 +7,7 @@ import type { TabType, Profile } from './types';
 import { TabTile } from '~/components/@settings/shared/components/TabTile';
 
 // Import all tab components
+import BrandTab from '~/components/@settings/tabs/brand/BrandTab';
 import ConnectorsTab from '~/components/@settings/tabs/connectors/ConnectorsTab';
 import { DataTab } from '~/components/@settings/tabs/data/DataTab';
 import { EventLogsTab } from '~/components/@settings/tabs/event-logs/EventLogsTab';
@@ -48,6 +49,7 @@ const BetaLabel = () => (
 );
 
 const NAV_GROUPS: { label: string; tabs: TabType[] }[] = [
+  { label: 'Sitesmith', tabs: ['brand'] },
   { label: 'Preferences', tabs: ['settings'] },
   { label: 'Account', tabs: ['profile', 'notifications'] },
   { label: 'Workspace', tabs: ['features', 'data', 'event-logs'] },
@@ -167,6 +169,8 @@ export const ControlPanel = ({ open, onClose, initialTab }: ControlPanelProps) =
         return <McpTab />;
       case 'plugins':
         return <PluginTab />;
+      case 'brand':
+        return <BrandTab />;
 
       default:
         return null;

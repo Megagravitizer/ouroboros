@@ -19,7 +19,8 @@ export type TabType =
   | 'supabase'
   | 'event-logs'
   | 'mcp'
-  | 'plugins';
+  | 'plugins'
+  | 'brand';
 
 export type WindowType = 'user' | 'developer';
 
@@ -85,6 +86,7 @@ export const TAB_LABELS: Record<TabType, string> = {
   'event-logs': 'Event Logs',
   mcp: 'MCP Servers',
   plugins: 'Plugins',
+  brand: 'Themes & Templates',
 };
 
 export const categoryLabels: Record<SettingCategory, string> = {

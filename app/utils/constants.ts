@@ -1,3 +1,4 @@
+import { THREE_TEMPLATE_FILES } from '~/lib/brand/threeTemplate';
 import { LLMManager } from '~/lib/modules/llm/manager';
 import type { Template } from '~/types/template';
 
@@ -31,7 +32,18 @@ PROVIDER_LIST.forEach((provider) => {
 
 // starter Templates
 
+export const THREE_TEMPLATE_NAME = 'Three.js 3D';
+
 export const STARTER_TEMPLATES: Template[] = [
+  {
+    name: THREE_TEMPLATE_NAME,
+    label: '3D site (React Three Fiber)',
+    description: 'Vite + React + React Three Fiber + drei starter for interactive 3D websites',
+    githubRepo: '',
+    tags: ['3d', 'three', 'threejs', 'webgl', 'r3f', 'react', 'vite'],
+    icon: 'i-bolt:threejs',
+    files: THREE_TEMPLATE_FILES,
+  },
   {
     name: 'Expo App',
     label: 'Expo App',

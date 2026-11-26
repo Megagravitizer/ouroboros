@@ -5,4 +5,7 @@ export interface Template {
   githubRepo: string;
   tags?: string[];
   icon?: string;
+
+  /** Inline files for bundled templates (no GitHub fetch). */
+  files?: { name: string; path: string; content: string }[];
 }

@@ -321,10 +321,18 @@ export const Menu = () => {
       setOpen(false);
     };
 
+    const handleOpenBrandSettings = () => {
+      setSettingsInitialTab('brand');
+      setIsSettingsOpen(true);
+      setOpen(false);
+    };
+
     document.addEventListener('open-github-settings', handleOpenGitHubSettings);
+    document.addEventListener('open-brand-settings', handleOpenBrandSettings);
 
     return () => {
       document.removeEventListener('open-github-settings', handleOpenGitHubSettings);
+      document.removeEventListener('open-brand-settings', handleOpenBrandSettings);
     };
   }, []);
 

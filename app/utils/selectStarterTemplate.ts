@@ -1,6 +1,8 @@
 import ignore from 'ignore';
-import { STARTER_TEMPLATES } from './constants';
+import { STARTER_TEMPLATES, THREE_TEMPLATE_NAME } from './constants';
 import { createCommandActionsString, detectProjectCommands } from './projectCommands';
+import { buildTemplateBlueprint, isCustomTemplateName, type CustomTemplate } from '~/lib/brand/customTemplates';
+import { findCustomTemplate } from '~/lib/stores/brand';
 import type { ProviderInfo } from '~/types/model';
 
 export const selectStarterTemplate = async (options: { message: string; model?: string; provider?: ProviderInfo }) => {
@@ -19,6 +21,7 @@ export const selectStarterTemplate = async (options: { message: string; model?: 
   }
 
   const requestedFrameworks: [RegExp, string][] = [
+    [/\b(?:3d|three\.?js|webgl|r3f|react[- ]three[- ]fiber)\b/i, THREE_TEMPLATE_NAME],
     [/\bnext\.?js\b/i, /\bshadcn\b/i.test(message) ? 'NextJS Shadcn' : 'blank'],
     [/\bshadcn\b/i, 'Vite Shadcn'],
     [/\bastro\b/i, 'Basic Astro'],
@@ -68,15 +71,30 @@ const getGitHubRepoContent = async (
   }
 };
 
+export function resolveTemplate(templateName: string): {
+  base?: (typeof STARTER_TEMPLATES)[number];
+  custom?: CustomTemplate;
+} {
+  if (isCustomTemplateName(templateName)) {
+    const custom = findCustomTemplate(templateName);
+    const base = custom ? STARTER_TEMPLATES.find((t) => t.name === custom.base) : undefined;
+
+    return { base, custom };
+  }
+
+  return { base: STARTER_TEMPLATES.find((t) => t.name == templateName) };
+}
+
 export async function getTemplates(templateName: string, title?: string, signal?: AbortSignal) {
-  const template = STARTER_TEMPLATES.find((t) => t.name == templateName);
+  const { base: template, custom } = resolveTemplate(templateName);
 
   if (!template) {
     return null;
   }
 
-  const githubRepo = template.githubRepo;
-  const files = await getGitHubRepoContent(githubRepo, signal);
+  const files = template.files?.length
+    ? structuredClone(template.files)
+    : await getGitHubRepoContent(template.githubRepo, signal);
 
   if (!files.length) {
     throw new Error('The starter template did not contain any files.');
@@ -184,6 +202,10 @@ Any attempt to modify these protected files will result in immediate termination
 If you need to make changes to functionality, create new files instead of modifying the protected ones listed above.
 ---
 `;
+  }
+
+  if (custom) {
+    userMessage += buildTemplateBlueprint(custom);
   }
 
   userMessage += `
